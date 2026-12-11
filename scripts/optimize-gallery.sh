@@ -3,6 +3,7 @@
 # <originals-dir> contains one folder per year (2019, 2023, ...) of original photos.
 # Writes web-sized photos to public/images/<year>/ (1600px) and public/images/<year>/thumb/ (500px),
 # then regenerates src/content/yearGalleries.ts. Videos are skipped.
+# Byte-identical duplicates (e.g. "photo(1).jpg") are skipped.
 set -euo pipefail
 SRC="${1:?originals dir required}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,8 +24,13 @@ for dir in $(ls -d "$SRC"/[0-9][0-9][0-9][0-9] | sort -r); do
   year="$(basename "$dir")"
   mkdir -p "$OUT/$year/thumb"
   names=()
+  seen=" "
+  # Files without "(1)" in the name sort first, so they win over duplicate copies.
   while IFS= read -r f; do
     base="$(basename "$f")"
+    hash="$(md5 -q "$f")"
+    case "$seen" in *" $hash "*) echo "  skip duplicate: $base"; continue;; esac
+    seen="$seen$hash "
     name="${base%.*}.jpg"
     w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
     h=$(sips -g pixelHeight "$f" | awk '/pixelHeight/{print $2}')
@@ -43,7 +49,8 @@ for dir in $(ls -d "$SRC"/[0-9][0-9][0-9][0-9] | sort -r); do
       cp "$OUT/$year/$name" "$OUT/$year/thumb/$name"
     fi
     names+=("$name")
-  done < <(find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' \) | sort)
+  done < <(find "$dir" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' \) \
+             | awk -F/ '{ k = ($NF ~ /\([0-9]+\)/) ? 1 : 0; print k "\t" $0 }' | sort | cut -f2-)
   echo "  { year: $year, photos: [" >> "$MANIFEST"
   for n in "${names[@]}"; do echo "    '$n'," >> "$MANIFEST"; done
   echo "  ] }," >> "$MANIFEST"
