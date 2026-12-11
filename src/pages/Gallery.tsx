@@ -3,9 +3,13 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import YearGallery from '../components/YearGallery';
 import { galleryContent, type GalleryPhoto } from '../content/gallery';
+import { yearGalleries } from '../content/yearGalleries';
 
 const { header, categories, donateCta } = galleryContent;
+
+const HIGHLIGHTS = 'highlights';
 
 interface ActivePhoto {
   photo: GalleryPhoto;
@@ -61,6 +65,12 @@ function Lightbox({ active, onClose }: { active: ActivePhoto; onClose: () => voi
 
 export default function Gallery() {
   const [active, setActive] = useState<ActivePhoto | null>(null);
+  const [tab, setTab] = useState<string>(HIGHLIGHTS);
+  const activeYear = yearGalleries.find((g) => String(g.year) === tab);
+  const tabs = [
+    { id: HIGHLIGHTS, label: 'Highlights' },
+    ...yearGalleries.map((g) => ({ id: String(g.year), label: String(g.year) })),
+  ];
 
   return (
     <>
@@ -78,9 +88,37 @@ export default function Gallery() {
         </div>
       </header>
 
+      {/* Year tabs */}
+      <nav className="bg-white border-b border-gray-200" aria-label="Gallery years">
+        <div
+          className="container mx-auto px-4 flex gap-2 overflow-x-auto py-3"
+          role="tablist"
+        >
+          {tabs.map((t) => {
+            const selected = t.id === tab;
+            return (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setTab(t.id)}
+                className={`px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                  selected
+                    ? 'bg-green-700 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
       {/* Gallery Sections */}
       <main className="container mx-auto px-4 py-12 md:py-16">
-        {categories.map((cat) => (
+        {activeYear && <YearGallery key={activeYear.year} gallery={activeYear} />}
+        {!activeYear && categories.map((cat) => (
           <div key={cat.heading} className="mb-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-1">{cat.heading}</h2>
             <p className="text-gray-500 mb-6">{cat.subheading}</p>

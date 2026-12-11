@@ -30,20 +30,20 @@ export default function Navbar() {
           </li>
           <li>
             <NavLink
-              to="/gallery"
-              className={({ isActive }) => (isActive ? 'active' : '')}
-              onClick={() => setOpen(false)}
-            >
-              Gallery
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
               to="/about"
               className={({ isActive }) => (isActive ? 'active' : '')}
               onClick={() => setOpen(false)}
             >
               About
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/gallery"
+              className={({ isActive }) => (isActive ? 'active' : '')}
+              onClick={() => setOpen(false)}
+            >
+              Gallery
             </NavLink>
           </li>
           <li>

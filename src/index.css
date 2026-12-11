@@ -13,6 +13,16 @@ body {
   background: linear-gradient(135deg, #CE1126 0%, #006B3F 100%);
 }
 
+/* ── Home hero: photo under a grey wash so the text stays readable ── */
+.hero-image {
+  background-color: #374151;
+  background-image:
+    linear-gradient(rgba(55, 65, 81, 0.72), rgba(55, 65, 81, 0.72)),
+    url('/images/IMG-20260101-WA0066.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
 /* ── Donation card ── */
 .donation-card {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);

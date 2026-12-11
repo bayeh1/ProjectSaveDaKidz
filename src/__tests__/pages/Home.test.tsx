@@ -18,6 +18,11 @@ describe('Home page', () => {
     expect(screen.getByRole('heading', { level: 1, name: homeContent.hero.heading })).toBeInTheDocument();
   });
 
+  it('uses the photo hero background', () => {
+    renderHome();
+    expect(screen.getByRole('heading', { level: 1 }).closest('header')).toHaveClass('hero-image');
+  });
+
   it('renders the hero eyebrow text', () => {
     renderHome();
     expect(screen.getByText(homeContent.hero.eyebrow)).toBeInTheDocument();

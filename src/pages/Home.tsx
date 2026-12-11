@@ -11,7 +11,7 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
-      <header className="gradient-bg text-white">
+      <header className="hero-image text-white">
         <div className="container mx-auto px-4 py-16 md:py-24 text-center">
           <div className="mx-auto max-w-3xl">
             <p className="uppercase font-semibold mb-3 opacity-75 text-sm tracking-widest">

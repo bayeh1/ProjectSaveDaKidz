@@ -1,4 +1,4 @@
-# Save Da Kidz - Donation Website
+# The Ohene-Okae Legacy Foundation - Donation Website
 
 A fast, lightweight donation website for charity fundraising. Built with vanilla HTML/CSS/JS and Tailwind CSS for maximum performance and quick deployment.
 
@@ -83,7 +83,7 @@ The site uses a purple gradient theme. To change colors:
 - Replace with your brand colors
 
 ### Content
-- Update "Save Da Kidz" with your charity name
+- Update "The Ohene-Okae Legacy Foundation" with your charity name
 - Modify the mission statement in the About section
 - Adjust donation amount buttons (currently: $25, $50, $100, $250)
 

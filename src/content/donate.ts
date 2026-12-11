@@ -5,16 +5,13 @@ export const donateContent = {
   },
 
   card: {
-    heading: 'Choose an Amount',
-    presetLabel: 'Select a donation amount',
-    customLabel: 'Or enter a custom amount',
-    buttonIdle: 'Donate Now',
-    buttonLoading: 'Processing…',
-    secureNote: 'Secure payment options available',
+    heading: 'Choose How to Give',
+    methodsLabel: 'Donate with',
+    secureNote: 'You will be taken to the app to complete your gift.',
   },
 
   disclaimer:
-    'Stripe processing fees apply (approximately 2.9% + $0.30 per transaction). All proceeds after fees go directly to community children in Afaben.',
+    'Donations are sent directly through CashApp or Venmo. Please include "Ohene-Okae Legacy Foundation" in the payment note so we can match your gift.',
 
   statBadges: [
     { value: '100%', label: 'To Afaben' },
@@ -25,7 +22,7 @@ export const donateContent = {
   about: {
     heading: 'About Our Mission',
     body1:
-      'Joy for Every Child is dedicated to fighting child hunger in Afaben. We work directly with local partners to ensure that every dollar donated goes directly to providing nutritious meals for community children.',
+      'The Ohene-Okae Legacy Foundation is dedicated to fighting child hunger in Afaben. We work directly with local partners to ensure that every dollar donated goes directly to providing nutritious meals for community children.',
     body2:
       'Your support makes it possible for us to reach more children every day. Together, we can make a lasting impact on the lives of those who need it most.',
   },

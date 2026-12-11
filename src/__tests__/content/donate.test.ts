@@ -13,15 +13,8 @@ describe('donateContent', () => {
     it('has all required string fields', () => {
       const { card } = donateContent;
       expect(card.heading).toBeTruthy();
-      expect(card.presetLabel).toBeTruthy();
-      expect(card.customLabel).toBeTruthy();
-      expect(card.buttonIdle).toBeTruthy();
-      expect(card.buttonLoading).toBeTruthy();
+      expect(card.methodsLabel).toBeTruthy();
       expect(card.secureNote).toBeTruthy();
-    });
-
-    it('buttonIdle and buttonLoading are different strings', () => {
-      expect(donateContent.card.buttonIdle).not.toBe(donateContent.card.buttonLoading);
     });
   });
 
@@ -29,6 +22,10 @@ describe('donateContent', () => {
     it('is a non-empty string', () => {
       expect(typeof donateContent.disclaimer).toBe('string');
       expect(donateContent.disclaimer.length).toBeGreaterThan(0);
+    });
+
+    it('does not mention Stripe', () => {
+      expect(donateContent.disclaimer).not.toMatch(/stripe/i);
     });
   });
 

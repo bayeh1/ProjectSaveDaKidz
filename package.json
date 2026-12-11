@@ -2,7 +2,7 @@
   "name": "save-da-kidz",
   "version": "1.0.0",
   "type": "module",
-  "description": "Joy for Every Child Charity",
+  "description": "The Ohene-Okae Legacy Foundation",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

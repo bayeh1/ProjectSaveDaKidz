@@ -2,24 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { config } from '../config';
 
 describe('config', () => {
-  it('has a non-empty paymentLinkUrl', () => {
-    expect(typeof config.paymentLinkUrl).toBe('string');
-    expect(config.paymentLinkUrl.length).toBeGreaterThan(0);
-  });
-
-  it('has minDonationAmount >= 1', () => {
-    expect(config.minDonationAmount).toBeGreaterThanOrEqual(1);
-  });
-
-  it('has defaultAmounts as a non-empty array of positive numbers', () => {
-    expect(Array.isArray(config.defaultAmounts)).toBe(true);
-    expect(config.defaultAmounts.length).toBeGreaterThan(0);
-    config.defaultAmounts.forEach((a) => {
-      expect(typeof a).toBe('number');
-      expect(a).toBeGreaterThan(0);
-    });
-  });
-
   it('has a successPageUrl string', () => {
     expect(typeof config.successPageUrl).toBe('string');
     expect(config.successPageUrl.length).toBeGreaterThan(0);
@@ -37,5 +19,18 @@ describe('config', () => {
     Object.values(config.alternativePayments).forEach((p) => {
       expect(typeof p.enabled).toBe('boolean');
     });
+  });
+
+  it('has no Stripe-only fields', () => {
+    expect(config).not.toHaveProperty('paymentLinkUrl');
+    expect(config).not.toHaveProperty('defaultAmounts');
+    expect(config).not.toHaveProperty('minDonationAmount');
+  });
+
+  it('enables CashApp and Venmo with links', () => {
+    expect(config.alternativePayments.cashApp.enabled).toBe(true);
+    expect(config.alternativePayments.cashApp.link).toMatch(/^https:\/\/cash\.app\//);
+    expect(config.alternativePayments.venmo.enabled).toBe(true);
+    expect(config.alternativePayments.venmo.link).toMatch(/^https:\/\/venmo\.com\//);
   });
 });

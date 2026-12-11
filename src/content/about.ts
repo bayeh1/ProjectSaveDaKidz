@@ -1,6 +1,6 @@
 export const aboutContent = {
   header: {
-    heading: 'About Joy for Every Child',
+    heading: 'About The Ohene-Okae Legacy Foundation',
     subheading: 'A legacy of love, community, and Christmas cheer in Afaben, Ghana.',
   },
 

@@ -1,5 +1,5 @@
 /**
- * Configuration file for Joy for Every Child donation website
+ * Configuration file for The Ohene-Okae Legacy Foundation donation website
  * Update these values with your payment credentials
  */
 
@@ -20,18 +20,11 @@ export interface AlternativePayments {
 }
 
 export interface Config {
-  paymentLinkUrl: string;
   alternativePayments: AlternativePayments;
-  minDonationAmount: number;
-  defaultAmounts: number[];
   successPageUrl: string;
 }
 
 export const config: Config = {
-  // Stripe Payment Link (Primary - Credit/Debit Cards)
-  // Get this from: Stripe Dashboard → Products → Payment Links
-  paymentLinkUrl: 'https://buy.stripe.com/YOUR_PAYMENT_LINK_ID',
-
   alternativePayments: {
     cashApp: {
       enabled: true,
@@ -39,9 +32,8 @@ export const config: Config = {
       link: 'https://cash.app/$KofiOheneOkae',
     },
     venmo: {
-      enabled: false,
-      username: '@YourVenmoUsername',
-      link: 'https://venmo.com/YourVenmoUsername',
+      enabled: true,
+      link: 'https://venmo.com/code?user_id=1337771364974592113&created=1796875265',
     },
     paypal: {
       enabled: false,
@@ -54,7 +46,5 @@ export const config: Config = {
     },
   },
 
-  minDonationAmount: 1,
-  defaultAmounts: [25, 50, 100, 250],
   successPageUrl: '/success',
 };
