@@ -54,6 +54,17 @@ export default function Donate() {
                   Venmo
                 </a>
               )}
+              {payments.momo.enabled && (
+                <a
+                  href={payments.momo.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-donate flex items-center justify-center gap-2 w-full py-4 px-4 rounded-lg font-bold text-xl"
+                  style={{ backgroundColor: '#FFCC00', color: '#1f2937' }}
+                >
+                  MoMo — Ghana Mobile Money
+                </a>
+              )}
             </div>
 
             <p className="text-center text-gray-500 text-sm mt-4">

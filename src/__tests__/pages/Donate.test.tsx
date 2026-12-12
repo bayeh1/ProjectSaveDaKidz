@@ -60,6 +60,14 @@ describe('Donate page', () => {
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
+  it('links to MoMo in a new tab', () => {
+    renderDonate();
+    const link = screen.getByRole('link', { name: /MoMo/ });
+    expect(link).toHaveAttribute('href', 'https://appbiz.momo.africa/momo/request-momo/233240090976');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+  });
+
   it('renders the disclaimer, stat badges and about section', () => {
     renderDonate();
     expect(screen.getByText(donateContent.disclaimer)).toBeInTheDocument();

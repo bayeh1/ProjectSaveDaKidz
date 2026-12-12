@@ -11,7 +11,7 @@ export const donateContent = {
   },
 
   disclaimer:
-    'Donations are sent directly through CashApp or Venmo. Please include "Ohene-Okae Legacy Foundation" in the payment note so we can match your gift.',
+    'Donations are sent directly through CashApp, Venmo or MoMo. Please include "Ohene-Okae Legacy Foundation" in the payment note so we can match your gift.',
 
   statBadges: [
     { value: '100%', label: 'To Afaben' },

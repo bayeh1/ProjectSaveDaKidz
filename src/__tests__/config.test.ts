@@ -13,6 +13,7 @@ describe('config', () => {
     expect(alternativePayments).toHaveProperty('venmo');
     expect(alternativePayments).toHaveProperty('paypal');
     expect(alternativePayments).toHaveProperty('zelle');
+    expect(alternativePayments).toHaveProperty('momo');
   });
 
   it('each alternative payment has an enabled boolean', () => {
@@ -32,5 +33,12 @@ describe('config', () => {
     expect(config.alternativePayments.cashApp.link).toMatch(/^https:\/\/cash\.app\//);
     expect(config.alternativePayments.venmo.enabled).toBe(true);
     expect(config.alternativePayments.venmo.link).toMatch(/^https:\/\/venmo\.com\//);
+  });
+
+  it('enables MoMo with its request link', () => {
+    expect(config.alternativePayments.momo.enabled).toBe(true);
+    expect(config.alternativePayments.momo.link).toBe(
+      'https://appbiz.momo.africa/momo/request-momo/233240090976'
+    );
   });
 });

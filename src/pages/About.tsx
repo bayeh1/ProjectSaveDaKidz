@@ -75,10 +75,8 @@ export default function About() {
             The funds will be used to feed kids and some adults in the Afaben community on Christmas day. We will buy the following ingredients and cooking/party supplies to feed the families. There will also be drinks, water, a DJ and tents, packaging supplies, take-away bags with school supplies to take home and oh, lot's of fun!
           </p>
 
-          <p className="text-gray-800 font-bold text-base md:text-lg mt-6 italic">
-            "No act of kindness, no matter how small, is ever wasted."
-            <br />
-            <span className="font-semibold not-italic">— Aesop</span>
+          <p className="text-gray-800 font-semibold text-base md:text-lg mt-6">
+            <span className="font-bold">Matthew 10:42</span> — Jesus teaches that even something as simple and seemingly insignificant as giving a cup of cold water to one of His followers will certainly be noticed and rewarded.
           </p>
         </section>
 

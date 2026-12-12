@@ -17,6 +17,7 @@ export interface AlternativePayments {
   venmo: AlternativePayment;
   paypal: AlternativePayment;
   zelle: AlternativePayment;
+  momo: AlternativePayment;
 }
 
 export interface Config {
@@ -38,6 +39,11 @@ export const config: Config = {
     paypal: {
       enabled: false,
       link: 'https://paypal.me/YourPayPalUsername',
+    },
+    // MTN Mobile Money (Ghana)
+    momo: {
+      enabled: true,
+      link: 'https://appbiz.momo.africa/momo/request-momo/233240090976',
     },
     zelle: {
       enabled: false,
