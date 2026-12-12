@@ -43,8 +43,8 @@ describe('Footer', () => {
     expect(screen.getByText(/2026 The Ohene-Okae Legacy Foundation/)).toBeInTheDocument();
   });
 
-  it('renders 501(c)(3) notice', () => {
+  it('does not show a 501(c)(3) notice', () => {
     renderFooter();
-    expect(screen.getByText(/501\(c\)\(3\)/)).toBeInTheDocument();
+    expect(screen.queryByText(/501\(c\)\(3\)/)).not.toBeInTheDocument();
   });
 });

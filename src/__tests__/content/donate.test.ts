@@ -30,8 +30,13 @@ describe('donateContent', () => {
   });
 
   describe('statBadges', () => {
-    it('has exactly 3 badges', () => {
-      expect(donateContent.statBadges).toHaveLength(3);
+    it('has exactly 2 badges', () => {
+      expect(donateContent.statBadges).toHaveLength(2);
+    });
+
+    it('makes no tax-deductible claim until 501(c)(3) status is official', () => {
+      const text = JSON.stringify(donateContent);
+      expect(text).not.toMatch(/tax-deduct|501\(c\)/i);
     });
 
     it('each badge has a non-empty value and label', () => {

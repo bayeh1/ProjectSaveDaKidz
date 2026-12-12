@@ -16,7 +16,6 @@ export const donateContent = {
   statBadges: [
     { value: '100%', label: 'To Afaben' },
     { value: 'Secure', label: 'Safe Payment' },
-    { value: 'Receipt', label: 'Tax-Deductible' },
   ] as { value: string; label: string }[],
 
   about: {

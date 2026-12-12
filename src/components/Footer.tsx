@@ -10,8 +10,7 @@ export default function Footer() {
           <Link to="/gallery" className="text-gray-400 text-sm no-underline hover:text-gray-200">Gallery</Link>
           <Link to="/donate" className="text-gray-400 text-sm no-underline hover:text-gray-200">Donate</Link>
         </div>
-        <p className="text-gray-500 text-sm mb-1">© 2026 The Ohene-Okae Legacy Foundation. All rights reserved.</p>
-        <p className="text-gray-600 text-sm mb-0">A registered 501(c)(3) charity organization</p>
+        <p className="text-gray-500 text-sm mb-0">© 2026 The Ohene-Okae Legacy Foundation. All rights reserved.</p>
       </div>
     </footer>
   );
